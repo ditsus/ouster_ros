@@ -18,9 +18,13 @@ find_package(ouster_sensor_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(Eigen3 REQUIRED)
-find_package(PCL REQUIRED COMPONENTS common)
+find_package(PCL REQUIRED COMPONENTS common kdtree segmentation sample_consensus)
 find_package(pcl_conversions REQUIRED)
 find_package(tf2_eigen REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(tf2_sensor_msgs REQUIRED)
+find_package(utfr_msgs REQUIRED)
+find_package(utfr_common REQUIRED)
 
 # ==== Options ====
 add_compile_options(-Wall -Wextra)
@@ -63,6 +67,9 @@ endif()
 
 add_library(ouster_ros_library SHARED
   src/os_ros.cpp
+  ../../perception/src/filter.cpp
+  ../../perception/src/clusterer.cpp
+  ../../perception/src/cone_filter.cpp
 )
 
 set(ouster_ros_library_deps
@@ -73,6 +80,10 @@ set(ouster_ros_library_deps
   pcl_conversions
   tf2
   tf2_eigen
+  tf2_ros
+  tf2_sensor_msgs
+  utfr_msgs
+  utfr_common
 )
 
 ament_target_dependencies(ouster_ros_library
@@ -83,6 +94,9 @@ target_link_libraries(ouster_ros_library
   # PUBLIC (unsupported)
     ouster_build
     pcl_common
+    pcl_kdtree
+    pcl_segmentation
+    pcl_sample_consensus
   # PRIVATE (unsupported)
   -Wl,--whole-archive ${OUSTER_TARGET_LINKS} -Wl,--no-whole-archive
 )
