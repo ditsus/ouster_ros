@@ -14,6 +14,7 @@
 
 #include <sensor_msgs/msg/imu.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
+#include <optional>
 
 #include "ouster_sensor_msgs/msg/packet_msg.hpp"
 #include "ouster_ros/os_processing_node_base.h"
@@ -27,9 +28,9 @@
 #include "point_cloud_processor_factory.h"
 
 // Lidar processing includes
-#include <filter.hpp>
-#include <clusterer.hpp>
-#include <cone_filter.hpp>
+#include "../../perception/include/filter.hpp"
+#include "../../perception/include/clusterer.hpp"
+#include "../../perception/include/cone_filter.hpp"
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_listener.h>
 #include <tf2_sensor_msgs/tf2_sensor_msgs.h>
